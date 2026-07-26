@@ -1,6 +1,6 @@
 const STORAGE_KEY = 'emotion_tracker_data';
 
-export const emotionsList = ['😀', '😂', '😍', '😎', '🤔', '😐', '😔', '😭', '😡', '😴', '🤢', '🥳'];
+export const emotionsList = ['😀', '😂', '😍', '😎', '🤔', '😐', '😔', '😭', '😡', '😴', '🤢', '🥳', '🥰', '😘'];
 
 export function loadEmotions() {
   const data = localStorage.getItem(STORAGE_KEY);
