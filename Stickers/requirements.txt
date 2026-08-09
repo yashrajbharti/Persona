@@ -1,0 +1,2 @@
+# This project uses Python's built-in standard libraries (http.server, socketserver, urllib).
+# No external pip package installations are required!

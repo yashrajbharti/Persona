@@ -1,0 +1,436 @@
+/* -------------------------------------------------------------
+ * Stylesheet for Persona Emotion Camera (Fullscreen Shadcn Style)
+ * ------------------------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --background: #09090b;      /* zinc-950 */
+  --foreground: #fafafa;      /* zinc-50 */
+  --card: #18181b;            /* zinc-900 */
+  --card-foreground: #fafafa;
+  --secondary: #27272a;       /* zinc-800 */
+  --secondary-foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa; /* zinc-400 */
+  --border: #27272a;          /* zinc-800 */
+  --radius: 0.5rem;
+  --accent: #06b6d4;          /* cyan info color */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow: hidden;
+  height: 100svh;
+  width: 100vw;
+}
+
+/* Fullscreen Viewport styling */
+.app-viewport {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  background-color: #000;
+  overflow: hidden;
+}
+
+#stream {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(1);
+}
+
+#stream.flip, #overlay-canvas.flip {
+  transform: scaleX(-1);
+}
+
+#overlay-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* White Camera Flash Overlay */
+.camera-flash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.95);
+  z-index: 9999;
+  pointer-events: none;
+  animation: flashEffect 0.2s ease-out forwards;
+}
+
+@keyframes flashEffect {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Status Indicator Overlay */
+.camera-hud-status {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  background: rgba(9, 9, 11, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.85rem;
+  border-radius: 9999px;
+  font-family: monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.05em;
+  color: #ffffff;
+}
+
+#hud-tracking-status {
+  color: #ffffff !important;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #eab308; /* searching yellow */
+  border-radius: 50%;
+  box-shadow: 0 0 6px #eab308;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.status-dot.searching {
+  background-color: #eab308;
+  box-shadow: 0 0 6px #eab308;
+  animation: pulse 1.5s infinite;
+}
+
+.camera-hud-status:has(.text-emerald-400) .status-dot {
+  background-color: #10b981; /* locked green */
+  box-shadow: 0 0 8px #10b981;
+  animation: none;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.4; }
+  50% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+
+.text-yellow-500 {
+  color: #eab308;
+}
+
+.text-emerald-400 {
+  color: #10b981;
+}
+
+/* Floating Controls Capsule */
+.floating-controls {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(9, 9, 11, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  padding: 0.6rem 1.5rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  z-index: 10;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.switch-camera-facing-mode {
+  background: none;
+  border: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.switch-camera-facing-mode:hover {
+  color: var(--foreground);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.switch-camera-facing-mode svg {
+  stroke: currentColor;
+}
+
+.switch-camera-facing-mode .rotate.rotating {
+  transform-origin: center;
+  animation: rotateIcon 1s ease-in-out;
+}
+
+@keyframes rotateIcon {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Shutter Capture Button */
+.capture-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  color: var(--foreground);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.capture-button circle {
+  stroke: var(--foreground);
+  transition: stroke 0.2s, stroke-width 0.2s;
+}
+
+.capture-button:hover circle {
+  stroke-width: 3px;
+}
+
+.capture-button .capture-icon {
+  fill: var(--foreground);
+  transition: fill 0.2s, transform 0.1s;
+  transform-origin: center;
+}
+
+.capture-button:hover .capture-icon {
+  transform: scale(0.92);
+}
+
+.capture-button.click {
+  transform: scale(0.9);
+}
+
+/* 5s Logging Switch */
+.auto-sense-panel {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.auto-sense-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* Switch Styles */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--secondary);
+  transition: .25s;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+
+.switch-slider:before {
+  position: absolute;
+  content: "";
+  height: 12px;
+  width: 12px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--foreground);
+  transition: .25s;
+  border-radius: 50%;
+}
+
+.switch input:checked + .switch-slider {
+  background-color: var(--foreground);
+  border-color: var(--foreground);
+}
+
+.switch input:checked + .switch-slider:before {
+  transform: translateX(18px);
+  background-color: var(--background);
+}
+
+
+/* -------------------------------------------------------------
+ * Toast Container & Notification styling (Minimalist Shadcn)
+ * ------------------------------------------------------------- */
+
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 10000;
+  max-width: 340px;
+  width: calc(100% - 3rem);
+}
+
+.toast {
+  background-color: rgba(9, 9, 11, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  position: relative;
+}
+
+/* Simple solid white border stripe */
+.toast-happy { border-left: 2px solid #ffffff; }
+.toast-sad { border-left: 2px solid #ffffff; }
+.toast-angry { border-left: 2px solid #ffffff; }
+.toast-surprised { border-left: 2px solid #ffffff; }
+.toast-neutral { border-left: 2px solid #ffffff; }
+.toast-love { border-left: 2px solid #ffffff; }
+.toast-system { border-left: 2px solid rgba(255, 255, 255, 0.4); }
+
+.toast-emoji {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.toast-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.toast-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.toast-description {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  line-height: 1.25;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0 0.1rem;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+.toast-close:hover {
+  color: var(--foreground);
+  opacity: 1;
+}
+
+.toast-dismissing {
+  animation: slideOut 0.2s ease-in forwards;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Phone responsiveness: scale down UI elements */
+@media (max-width: 786px) {
+
+  
+  .camera-hud-status {
+    top: 1rem;
+    left: 1rem;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.62rem;
+  }
+  
+  .toast-container {
+    bottom: 1rem;
+    right: 1rem;
+    max-width: 290px;
+    width: calc(100% - 2rem);
+  }
+  
+  .toast {
+    padding: 0.65rem 0.85rem;
+  }
+  
+  .toast-title {
+    font-size: 0.75rem;
+  }
+  
+  .toast-description {
+    font-size: 0.7rem;
+  }
+}

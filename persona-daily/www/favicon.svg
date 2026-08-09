@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="110" fill="#09090b"/>
+  <!-- Calendar Grid Outline -->
+  <rect x="110" y="130" width="292" height="272" rx="35" fill="none" stroke="#fafafa" stroke-width="20" stroke-linejoin="round"/>
+  <line x1="110" y1="210" x2="402" y2="210" stroke="#fafafa" stroke-width="16"/>
+  <!-- Hangers -->
+  <rect x="170" y="80" width="24" height="70" rx="12" fill="#fafafa"/>
+  <rect x="318" y="80" width="24" height="70" rx="12" fill="#fafafa"/>
+  <!-- Glowing Mood Smile inside -->
+  <circle cx="210" cy="285" r="14" fill="#fef08a"/>
+  <circle cx="302" cy="285" r="14" fill="#fef08a"/>
+  <path d="M206 335c20 30 80 30 100 0" fill="none" stroke="#fef08a" stroke-width="12" stroke-linecap="round"/>
+</svg>

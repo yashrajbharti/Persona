@@ -1,0 +1,8 @@
+{
+  "appId": "com.persona.stickers",
+  "appName": "Stickers",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

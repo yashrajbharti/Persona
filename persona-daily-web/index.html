@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persona Daily</title>
+  <meta name="description" content="Minimalist calendar and home screen widget status log tracker for Project Persona.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  
+  <!-- PWA Meta Tags & Manifest -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#09090b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Persona Daily">
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- Main Container -->
+  <div class="dashboard-shell">
+    
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid">
+      
+      <!-- Left Column: Calendar Panel -->
+      <section class="panel calendar-panel">
+        <div class="panel-header">
+          <h2>Mood Calendar</h2>
+          <span class="panel-desc">Select today to log your mood</span>
+        </div>
+        
+        <!-- Calendar Widget Wrapper -->
+        <div class="shadcn-calendar">
+          <!-- Month Control Header -->
+          <div class="calendar-header">
+            <button id="prev-month-btn" class="nav-btn" aria-label="Previous Month">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <h3 id="current-month-label" class="month-label">August 2026</h3>
+            <button id="next-month-btn" class="nav-btn" aria-label="Next Month">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+          
+          <!-- Calendar Body -->
+          <div class="calendar-body">
+            <!-- Weekdays Row -->
+            <div class="weekdays-grid">
+              <span>Su</span>
+              <span>Mo</span>
+              <span>Tu</span>
+              <span>We</span>
+              <span>Th</span>
+              <span>Fr</span>
+              <span>Sa</span>
+            </div>
+            
+            <!-- Days Grid -->
+            <div id="days-grid" class="days-grid">
+              <!-- Dynamically populated by main.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Widget & Insights -->
+      <section class="panel widget-sidebar">
+        
+        <!-- OS Widget Emulator -->
+        <div class="panel-section">
+          <div class="panel-header">
+            <h2>OS Widget Preview</h2>
+            <span class="panel-desc">Last 7 days status trend</span>
+          </div>
+          
+          <div class="os-widget-wrapper">
+            <div class="widget-header-row">
+              <div class="widget-meta">
+                <i class="fa-solid fa-face-smile widget-icon"></i>
+                <span class="widget-title">Mood Trend</span>
+              </div>
+              <span class="widget-subtitle">Home Screen</span>
+            </div>
+            
+            <!-- Horizontal Widget Days Container -->
+            <div id="widget-days-container" class="widget-days-container">
+              <!-- Dynamically populated by main.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics & Insights -->
+        <div class="panel-section">
+          <div class="panel-header">
+            <h2>Monthly Insights</h2>
+            <span class="panel-desc">Your logging metrics</span>
+          </div>
+          
+          <div class="insights-grid">
+            <div class="insight-card">
+              <span class="card-label">Active Streak</span>
+              <span id="streak-val" class="card-value">0 days</span>
+            </div>
+            <div class="insight-card">
+              <span class="card-label">Logged Days</span>
+              <span id="logged-count-val" class="card-value">0/31</span>
+            </div>
+            <div class="insight-card">
+              <span class="card-label">Dominant Emotion</span>
+              <span id="dominant-emotion-val" class="card-value">None</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal 1: Today's Mood Logger Modal -->
+  <div id="logger-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>Log Today's Mood</h3>
+          <p id="logger-date-label" class="modal-subtitle">August 9, 2026</p>
+        </div>
+        <button id="logger-close-btn" class="modal-close-btn" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body scrollable">
+        <label class="section-title">Select your sticker character:</label>
+        
+        <!-- Category Filter Tabs in Modal -->
+        <div id="modal-categories-container" class="modal-tabs-list">
+          <button class="modal-tab active" data-category="all">All</button>
+          <button class="modal-tab" data-category="positive">Positive</button>
+          <button class="modal-tab" data-category="down">Down</button>
+          <button class="modal-tab" data-category="reactive">Reactive</button>
+          <button class="modal-tab" data-category="cute">Cute</button>
+          <button class="modal-tab" data-category="surprised">Surprised</button>
+        </div>
+
+        <!-- 36 Stickers Grid -->
+        <div id="stickers-selector-grid" class="stickers-selector-grid">
+          <!-- Dynamically populated by main.js -->
+        </div>
+
+        <div class="comment-field-wrapper">
+          <label for="logger-comment-input" class="section-title">Daily status details:</label>
+          <textarea id="logger-comment-input" class="shadcn-textarea" placeholder="How are you feeling today? (e.g. Finished a big refactor, relaxed evening...)"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="logger-cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button id="logger-submit-btn" class="btn btn-primary" disabled>
+          <i class="fa-solid fa-check"></i> Save Entry
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Read-Only Mood Details Modal -->
+  <div id="details-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>Daily Mood Summary</h3>
+          <p id="details-date-label" class="modal-subtitle">August 8, 2026</p>
+        </div>
+        <button id="details-close-btn" class="modal-close-btn" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body centered-body">
+        <div class="details-sticker-frame">
+          <img id="details-sticker-img" src="" alt="Logged mood sticker" />
+        </div>
+        
+        <h4 id="details-emotion-title" class="details-emotion-title">Happy</h4>
+        
+        <div class="details-quote-block">
+          <i class="fa-solid fa-quote-left quote-icon-left"></i>
+          <p id="details-comment-text" class="details-comment-text">Logged status comment text.</p>
+          <i class="fa-solid fa-quote-right quote-icon-right"></i>
+        </div>
+
+        <div class="badge-locked">
+          <i class="fa-solid fa-lock"></i> Submitted Status (Locked)
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="details-dismiss-btn" class="btn btn-secondary btn-full">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Toast Element -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="./main.js" type="module"></script>
+</body>
+</html>

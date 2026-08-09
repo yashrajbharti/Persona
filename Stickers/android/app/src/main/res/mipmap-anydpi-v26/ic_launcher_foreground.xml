@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer Sticker Outline Circle in center (x=54, y=54, radius=32) -->
+    <path
+        android:pathData="M 54 22 A 32 32 0 1 0 54 86 A 32 32 0 1 0 54 22"
+        android:fillColor="#3b82f6" /> <!-- Blue Accent -->
+    <!-- Inner White Contour Ring -->
+    <path
+        android:pathData="M 54 26 A 28 28 0 1 0 54 82 A 28 28 0 1 0 54 26 M 54 28 A 26 26 0 1 1 54 80 A 26 26 0 1 1 54 28"
+        android:fillColor="#ffffff" />
+    <!-- Eyes -->
+    <path
+        android:pathData="M 44 46 A 3 3 0 1 1 44 40 A 3 3 0 1 1 44 46"
+        android:fillColor="#ffffff" />
+    <path
+        android:pathData="M 64 46 A 3 3 0 1 1 64 40 A 3 3 0 1 1 64 46"
+        android:fillColor="#ffffff" />
+    <!-- Smile Mouth -->
+    <path
+        android:pathData="M 40 56 C 44 68 64 68 68 56 C 68 56 64 60 54 60 C 44 60 40 56 40 56 Z"
+        android:fillColor="#ffffff" />
+</vector>

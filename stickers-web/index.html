@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stickers</title>
+  <meta name="description" content="A gallery of emotion stickers for Project Persona.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🙂</text></svg>">
+  <link rel="stylesheet" href="./style.css?v=52">
+  
+  <!-- PWA Meta Tags & Manifest -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Persona Stickers">
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- Main Grid Area -->
+  <main>
+    <!-- Library Switcher Dropdown Control -->
+    <div class="library-toggle-panel">
+      <span class="library-select-label">Take your pick:</span>
+      <div class="shadcn-select-container">
+        <button id="shadcn-select-trigger" class="shadcn-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+          <span id="shadcn-select-value">Persona Pack</span>
+          <i class="fa-solid fa-chevron-down select-chevron"></i>
+        </button>
+        <div id="shadcn-select-content" class="shadcn-select-content" style="display: none;">
+          <div class="shadcn-select-viewport">
+            <div class="shadcn-select-item active" data-value="local">
+              <span class="item-text">Persona Pack</span>
+              <i class="fa-solid fa-check check-icon"></i>
+            </div>
+            <div class="shadcn-select-item" data-value="noto">
+              <span class="item-text">Noto Animated Emojis</span>
+              <i class="fa-solid fa-check check-icon" style="display: none;"></i>
+            </div>
+            <div class="shadcn-select-item" data-value="os">
+              <span class="item-text">OS Pack</span>
+              <i class="fa-solid fa-check check-icon" style="display: none;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- Categories Filter Tabs at the Top -->
+    <div class="categories-panel">
+      <div class="shadcn-tabs-list" id="categories-container">
+        <button class="tab active" data-category="all">All</button>
+        <button class="tab" data-category="happy">Happy</button>
+        <button class="tab" data-category="sad">Sad</button>
+        <button class="tab" data-category="angry">Angry</button>
+        <button class="tab" data-category="cute">Cute</button>
+        <button class="tab" data-category="surprised">Surprise</button>
+        <button class="tab" data-category="other">Other</button>
+      </div>
+    </div>
+
+    <!-- Stickers Grid -->
+    <div class="sticker-grid" id="sticker-grid-container">
+      <!-- Cards will be dynamically loaded here by main.js -->
+    </div>
+  </main>
+
+  <!-- Dynamic Details Preview Modal -->
+  <div class="modal-overlay" id="preview-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Sticker Preview</h3>
+        <button class="modal-close-btn" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="sticker-large-container">
+          <img src="" id="modal-img" alt="Sticker Preview" />
+          <span id="modal-emoji-char" class="system-emoji-large" style="display: none;"></span>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="modal-btn-copy">
+            <i class="fa-regular fa-copy"></i> Copy Sticker
+          </button>
+          <a href="" download="" class="btn btn-primary" id="modal-btn-download">
+            <i class="fa-solid fa-download"></i> Download
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Floating Bottom Search Box -->
+  <div class="floating-search-container">
+    <div class="search-wrapper-capsule" style="width: 100%; max-width: 320px; border-radius: 9999px;">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input type="text" id="sticker-search" placeholder="Search stickers..." aria-label="Search stickers">
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="./main.js?v=52" type="module"></script>
+</body>
+</html>

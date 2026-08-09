@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stickers</title>
+  <meta name="description" content="A gallery of emotion stickers for Project Persona.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🙂</text></svg>">
+  <link rel="stylesheet" href="./style.css?v=52">
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- Main Grid Area -->
+  <main>
+    <!-- Library Switcher Dropdown Control -->
+    <div class="library-toggle-panel">
+      <span class="library-select-label">Take your pick:</span>
+      <div class="shadcn-select-container">
+        <button id="shadcn-select-trigger" class="shadcn-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+          <span id="shadcn-select-value">Persona Pack</span>
+          <i class="fa-solid fa-chevron-down select-chevron"></i>
+        </button>
+        <div id="shadcn-select-content" class="shadcn-select-content" style="display: none;">
+          <div class="shadcn-select-viewport">
+            <div class="shadcn-select-item active" data-value="local">
+              <span class="item-text">Persona Pack</span>
+              <i class="fa-solid fa-check check-icon"></i>
+            </div>
+            <div class="shadcn-select-item" data-value="noto">
+              <span class="item-text">Noto Animated Emojis</span>
+              <i class="fa-solid fa-check check-icon" style="display: none;"></i>
+            </div>
+            <div class="shadcn-select-item" data-value="os">
+              <span class="item-text">OS Pack</span>
+              <i class="fa-solid fa-check check-icon" style="display: none;"></i>
+            </div>
+            <div class="shadcn-select-item" data-value="ai">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span class="item-text">AI Generator</span>
+                <span class="badge-new">NEW</span>
+              </div>
+              <i class="fa-solid fa-check check-icon" style="display: none;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ai-generator-panel" class="ai-generator-panel" style="display: none;">
+      <!-- Panel Header -->
+      <div class="ai-panel-header">
+        <i class="fa-solid fa-wand-magic-sparkles ai-header-icon"></i>
+        <h2 class="ai-header-title">Try the new AI generator</h2>
+        <span class="badge-new" style="margin-left: 0.25rem;">NEW</span>
+      </div>
+
+      <!-- Row 1: Description & Chips -->
+      <div class="ai-input-row">
+        <label class="ai-label" for="ai-desc-input">1. Character Features Description</label>
+        <textarea id="ai-desc-input" class="shadcn-textarea" placeholder="Describe hair, clothing, accessories..."></textarea>
+        
+        <!-- Prefill Preset Chips -->
+        <div class="ai-chips-container">
+          <span class="ai-chips-label">Presets:</span>
+          <button type="button" class="ai-chip" id="chip-male" data-desc="a cute character in a chibi Funko Pop toy style, large black eyes, adorable hair, vinyl figurine aesthetic">
+            a cute character in a chibi Funko Pop toy style, large black eyes, adorable hair, vinyl figurine aesthetic
+          </button>
+          <button type="button" class="ai-chip" id="chip-female" data-desc="an adorable anime character with cool spiky hair, shiny expressive eyes, stylish modern cartoon style">
+            an adorable anime character with cool spiky hair, shiny expressive eyes, stylish modern cartoon style
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Token -->
+      <div class="ai-input-row">
+        <label class="ai-label" for="ai-token-input">
+          2. Hugging Face API Token (Optional)
+        </label>
+        <input type="password" id="ai-token-input" class="shadcn-input" placeholder="hf_..." />
+        <div style="margin-top: 0.1rem;">
+          <a href="https://huggingface.co/settings/tokens" target="_blank" class="token-link" title="Get free token from Hugging Face">
+            <i class="fa-solid fa-circle-question"></i> Get free token from Hugging Face
+          </a>
+        </div>
+      </div>
+
+      <button id="ai-btn-generate" class="ai-btn-generate">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate AI Sticker Pack (6 Emotions)
+      </button>
+
+      <!-- Progress Indicators -->
+      <div id="ai-progress-container" class="ai-progress-container" style="display: none;">
+        <div class="progress-status-row">
+          <span id="ai-progress-status" class="progress-status-text">Starting generation...</span>
+          <span id="ai-progress-percent" class="progress-percent-text">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="ai-progress-bar" class="progress-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories Filter Tabs at the Top -->
+    <div class="categories-panel">
+      <div class="shadcn-tabs-list" id="categories-container">
+        <button class="tab active" data-category="all">All</button>
+        <button class="tab" data-category="happy">Happy</button>
+        <button class="tab" data-category="sad">Sad</button>
+        <button class="tab" data-category="angry">Angry</button>
+        <button class="tab" data-category="cute">Cute</button>
+        <button class="tab" data-category="surprised">Surprise</button>
+        <button class="tab" data-category="other">Other</button>
+      </div>
+    </div>
+
+    <!-- Stickers Grid -->
+    <div class="sticker-grid" id="sticker-grid-container">
+      <!-- Cards will be dynamically loaded here by main.js -->
+    </div>
+  </main>
+
+  <!-- Dynamic Details Preview Modal -->
+  <div class="modal-overlay" id="preview-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Sticker Preview</h3>
+        <button class="modal-close-btn" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="sticker-large-container">
+          <img src="" id="modal-img" alt="Sticker Preview" />
+          <span id="modal-emoji-char" class="system-emoji-large" style="display: none;"></span>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="modal-btn-copy">
+            <i class="fa-regular fa-copy"></i> Copy Sticker
+          </button>
+          <a href="" download="" class="btn btn-primary" id="modal-btn-download">
+            <i class="fa-solid fa-download"></i> Download
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Floating Bottom Search Box -->
+  <div class="floating-search-container">
+    <div class="search-wrapper-capsule">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input type="text" id="sticker-search" placeholder="Search stickers..." aria-label="Search stickers">
+    </div>
+    <button id="search-ai-btn" class="search-ai-btn" title="Open AI Generator">
+      <i class="fa-solid fa-wand-magic-sparkles"></i>
+    </button>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Capacitor Bridge JS (injected dynamically by Capacitor at runtime) -->
+  <script src="capacitor.js"></script>
+
+  <script src="./main.js?v=52" type="module"></script>
+</body>
+</html>

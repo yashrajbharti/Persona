@@ -1,0 +1,18 @@
+{
+  "name": "Persona Emotion Camera",
+  "short_name": "Persona Cam",
+  "description": "Fullscreen biometric face-tracking emotion camera app for Project Persona.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

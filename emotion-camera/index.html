@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+  <title>Persona // Emotion Camera</title>
+  <meta name="description" content="Fullscreen biometric face-tracking emotion camera app for Project Persona.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./favicon.svg">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+  <!-- Font Awesome CDNs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- MediaPipe Face Mesh Dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4/face_mesh.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Fullscreen Camera Viewport -->
+  <main class="app-viewport">
+    <video id="stream" autoplay playsinline muted></video>
+    <canvas id="overlay-canvas"></canvas>
+    
+    <!-- Floating Telemetry Lock Status -->
+    <div class="camera-hud-status">
+      <div class="status-dot" id="status-pulse-dot"></div>
+      <span id="hud-tracking-status">INITIALIZING SENSORS...</span>
+    </div>
+
+    <!-- Floating HUD controls -->
+    <div class="floating-controls">
+      <!-- Lens Toggle -->
+      <button class="switch-camera-facing-mode" data-facing-mode="front" aria-label="Switch camera lens">
+        <i class="fa-solid fa-arrows-rotate rotate" style="font-size: 1.1rem;"></i>
+      </button>
+
+      <!-- Capture Button Shutter -->
+      <button class="capture-button" aria-label="Capture snapshot">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="28" cy="28" r="26" stroke="currentColor" stroke-width="2" />
+          <circle cx="28" cy="28" r="19" class="capture-icon" />
+        </svg>
+      </button>
+
+
+    </div>
+  </main>
+
+  <!-- Stackable Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Orchestrator entry script -->
+  <script src="./main.js" type="module"></script>
+</body>
+</html>
