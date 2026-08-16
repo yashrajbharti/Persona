@@ -234,7 +234,7 @@ body {
 }
 
 .calendar-day.today {
-  border: 1.5px solid green;
+  border: 1.5px solid var(--foreground);
 }
 
 .calendar-day.today .day-num {

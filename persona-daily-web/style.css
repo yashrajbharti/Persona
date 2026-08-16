@@ -22,8 +22,6 @@
   
   --ring: #d4d4d8;
   --radius: 0.75rem;
-
-  --accent-primary: green;
   
   --font-sans: 'Inter', sans-serif;
   --font-title: 'Outfit', sans-serif;
@@ -236,7 +234,7 @@ body {
 }
 
 .calendar-day.today {
-  border: 1.5px solid var(--accent-primary);
+  border: 1.5px solid var(--foreground);
 }
 
 .calendar-day.today .day-num {
