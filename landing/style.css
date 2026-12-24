@@ -482,27 +482,28 @@ code {
 
 .bento-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .bento-card {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.5rem;
-  transition: border-color 0.16s ease;
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color 0.16s ease, transform 0.16s ease;
 }
 
 .bento-card:hover {
   border-color: var(--border-hover);
-}
-
-.bento-wide {
-  grid-column: span 2;
+  transform: translateY(-2px);
 }
 
 .bento-tag {
+  align-self: flex-start;
   display: inline-block;
   font-size: 0.72rem;
   color: var(--muted-fg);
@@ -510,17 +511,31 @@ code {
   border: 1px solid var(--border);
   border-radius: 9999px;
   padding: 0.16rem 0.58rem;
-  margin-bottom: 0.85rem;
 }
 
 .bento-card h3 {
   font-size: 1.08rem;
-  margin-bottom: 0.45rem;
 }
 
 .bento-card p {
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   color: var(--muted-fg);
+}
+
+.bento-media {
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.bento-media img {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  display: block;
 }
 
 /* Pricing / Custom Pack Upsell */

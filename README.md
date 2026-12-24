@@ -23,15 +23,17 @@ Once GitHub Pages is enabled on `main` (`Settings -> Pages -> Branch: main / (ro
 
 ### Marketing Landing Page & Live Widget Preview
 
-![Persona Marketing Landing Page](docs/screenshots/landing-hero.png)
+<p align="center">
+  <img src="docs/screenshots/landing-hero.png" alt="Persona Marketing Landing Page" width="460" />
+</p>
 
 ### Core App Features
 
 | Daily Mood Calendar, OS Widget & Unified Nav | 12-Emotion Transparent PNG AI Sticker Studio |
 | :---: | :---: |
-| ![Daily Mood Calendar and OS Widget Preview](docs/screenshots/daily-calendar-widget.png) | ![AI Sticker Studio Transparent PNG Pack](docs/screenshots/ai-sticker-studio.png) |
+| <img src="docs/screenshots/daily-calendar-widget.png" alt="Daily Mood Calendar and OS Widget Preview" width="400" /> | <img src="docs/screenshots/ai-sticker-studio.png" alt="AI Sticker Studio Transparent PNG Pack" width="400" /> |
 | **Friends' Daily Moods & Widget Pinning** | **Standalone Supabase Friendship & RLS Sandbox** |
-| ![Social Friends Daily Moods](docs/screenshots/social-friends.png) | ![Standalone Supabase Friendship Demo with RLS Verifier](docs/screenshots/friendship-sandbox.png) |
+| <img src="docs/screenshots/social-friends.png" alt="Social Friends Daily Moods" width="400" /> | <img src="docs/screenshots/friendship-sandbox.png" alt="Standalone Supabase Friendship Demo with RLS Verifier" width="400" /> |
 
 ---
 
