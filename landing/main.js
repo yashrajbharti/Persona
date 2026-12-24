@@ -42,6 +42,8 @@ const FEEDS = {
   },
 };
 
+const ASSETS_BASE = document.documentElement.dataset.assetsBase || "../persona-daily-web/assets";
+
 function renderDemoWidget(feedKey) {
   const feed = FEEDS[feedKey] || FEEDS.self;
   document.getElementById("demo-widget-title").textContent = feed.title;
@@ -58,7 +60,7 @@ function renderDemoWidget(feedKey) {
     label.textContent = item.day;
 
     const img = document.createElement("img");
-    img.src = `../persona-daily-web/assets/${encodeURIComponent(item.file)}`;
+    img.src = `${ASSETS_BASE}/${encodeURIComponent(item.file)}`;
     img.alt = item.emotion;
     img.title = item.emotion;
 

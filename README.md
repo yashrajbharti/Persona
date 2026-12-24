@@ -1,15 +1,48 @@
 # Project Persona
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-fafafa.svg?style=flat-square&labelColor=18181b)](LICENSE)
+[![GitHub Pages](https://img.shields.io/badge/Demo-GitHub%20Pages-34d399.svg?style=flat-square&labelColor=18181b)](https://yashrajbharti.github.io/Persona/)
+
 Project Persona is a unified dark-mode Shadcn emotion-tracking platform for **biometric mood logging, transparent AI avatar sticker generation, social friend mood widgets, and custom avatar packs.**
+
+---
+
+## Live Demo (GitHub Pages)
+
+Once GitHub Pages is enabled on `main` (`Settings -> Pages -> Branch: main / (root)`):
+
+| Surface | URL |
+| :--- | :--- |
+| **Marketing Landing Page** | https://yashrajbharti.github.io/Persona/ |
+| **Unified Persona App** | https://yashrajbharti.github.io/Persona/persona-daily-web/ |
+| **Standalone Friendship Sandbox** | https://yashrajbharti.github.io/Persona/friendship-demo/ |
+
+---
+
+## Screenshots
+
+### Marketing Landing Page & Live Widget Preview
+
+![Persona Marketing Landing Page](docs/screenshots/landing-hero.png)
+
+### Core App Features
+
+| Daily Mood Calendar, OS Widget & Unified Nav | 12-Emotion Transparent PNG AI Sticker Studio |
+| :---: | :---: |
+| ![Daily Mood Calendar and OS Widget Preview](docs/screenshots/daily-calendar-widget.png) | ![AI Sticker Studio Transparent PNG Pack](docs/screenshots/ai-sticker-studio.png) |
+| **Friends' Daily Moods & Widget Pinning** | **Standalone Supabase Friendship & RLS Sandbox** |
+| ![Social Friends Daily Moods](docs/screenshots/social-friends.png) | ![Standalone Supabase Friendship Demo with RLS Verifier](docs/screenshots/friendship-sandbox.png) |
+
+---
 
 ## The Vision
 
 Connect biometric camera detection, personalized transparent AI sticker packs, and live social widgets into a single minimalist workflow:
 
-1. **Open the unified app** (`persona-daily-web/` / `persona-daily/` Android Capacitor).
+1. **Open the unified app** (`persona-daily-web/` or `persona-daily/` Android Capacitor).
 2. **Browse, download, or generate sticker packs** — upload a selfie in AI Studio for a 12-emotion transparent PNG pack or commission an artist-finished Custom Pack.
 3. **Tap the center camera button** to scan your expression with stabilized MediaPipe Face Mesh tracking.
-4. **Edit your emotion & add a daily note** before saving to your calendar & Supabase cloud sync.
+4. **Edit your emotion & add a daily note** before saving to your calendar and Supabase cloud sync.
 5. **Pin your mood — or a confirmed friend's mood — to your Home Screen Widget**, which rolls over automatically at **12:00 AM local time**.
 
 ---
@@ -23,13 +56,13 @@ flowchart LR
     User(["Persona User"])
 
     subgraph App["Unified Project Persona App"]
-        UC1["Open App & Sign In\n(Google OAuth / Email)"]
-        UC2["Check & Switch Sticker Packs\n(Download / Cache Locally)"]
-        UC3["Upload Selfie to Change Pack\n(12-Emotion Transparent AI Studio\nor Paid Custom Request)"]
-        UC4["Tap Center Camera Button\n(Biometric MediaPipe Emotion Scan)"]
-        UC5["Edit Detected Emotion\n& Add Daily Status Note"]
-        UC6["Connect Friends & Accept Requests\n(Supabase RLS Protected)"]
-        UC7["Add Home Screen Widget\n(Own Mood or Friend's Mood,\nAuto-Updates at 12:00 AM Local)"]
+        UC1["Open App & Sign In<br/>(Google OAuth / Email)"]
+        UC2["Check & Switch Sticker Packs<br/>(Download / Cache Locally)"]
+        UC3["Upload Selfie to Change Pack<br/>(12-Emotion AI Studio or Custom Request)"]
+        UC4["Tap Center Camera Button<br/>(Biometric MediaPipe Emotion Scan)"]
+        UC5["Edit Detected Emotion<br/>& Add Daily Status Note"]
+        UC6["Connect Friends & Accept Requests<br/>(Supabase RLS Protected)"]
+        UC7["Add Home Screen Widget<br/>(Own or Friend's Mood · 12 AM Rollover)"]
     end
 
     User --> UC1
@@ -47,20 +80,18 @@ flowchart LR
 
 ## Repository Structure
 
-- **`persona-daily-web/`** — **Unified Web Application** (Vanilla HTML/CSS/JS, dark-mode Shadcn UI):
-  - Unified Bottom Navigation Bar (`Daily`, `Stickers`, center **Biometric Camera FAB**, `Social`, `Settings`).
-  - Enhanced MediaPipe Face Mesh tracker with 10-frame hysteresis smoothing (`js/biometric-camera.js`).
-  - Advanced AI Sticker Studio with img2img selfie upload, 12-emotion transparent PNG pipeline (`js/ai-studio.js`), and Paid Custom Emoji Request order tracker.
-  - Multiple Sticker Pack Manager (`Persona Classic`, `Noto Animated`, `OS System`, custom AI packs).
-  - Supabase Auth (Google OAuth + Email/Password), Cloud Sync, Social Friend Requests, and Widget Target Config (`js/supabase-service.js`) with seamless Local Demo Mode.
-  - Automatic 12:00 AM local-time midnight rollover & Capacitor native widget sync.
-- **`persona-daily/`** — Native Android Capacitor wrapper synced with `persona-daily-web/`, including `WidgetProvider.java` with exact `AlarmManager` **12:00 AM local midnight auto-update**, boot/date/timezone receivers, and friend widget header support.
-- **`Stickers/`** — Transparent PNG AI sticker generation backend (`server.py` with Photoroom / remove.bg / `rembg` / alpha-matte background removal + `Dockerfile` + Capacitor gallery wrapper).
-- **`supabase/`** — Complete PostgreSQL schema & Row Level Security policies (`schema.sql`, `README.md`) covering `profiles`, `friendships`, `sticker_packs`, `stickers`, `daily_logs`, and `custom_emoji_requests`.
-- **`friendship-demo/`** — Standalone dark-mode Shadcn proof-of-concept sandbox verifying Supabase Auth, user search, `friendships` table CRUD, and RLS (`status = 'accepted'`) enforcement.
-- **`landing/`** — Responsive dark-mode Shadcn marketing landing page showcasing the biometric logger, interactive OS widget preview, and Custom Avatar Sticker Pack upsell tiers.
-- **`docs/JOURNEY_MAP.md`** — Comprehensive UX journey map and interaction architecture review.
-- **`emotion-camera/`** & **`stickers-web/`** — Original standalone prototype modules preserved for reference.
+| Path | Description |
+| :--- | :--- |
+| [`index.html`](index.html) | GitHub Pages root entrypoint (Marketing Landing Page with live interactive widget showcase) |
+| [`persona-daily-web/`](persona-daily-web/) | **Unified Web App** (Vanilla HTML/CSS/JS, dark-mode Shadcn UI): bottom nav + center biometric camera FAB, stabilized MediaPipe tracker, 12-emotion transparent AI Studio, Custom Emoji Request tracker, multi-pack Settings manager, Supabase Auth & Social Friends |
+| [`persona-daily/`](persona-daily/) | Native Android Capacitor wrapper synced with `persona-daily-web/`, including `WidgetProvider.java` with exact `AlarmManager` **12:00 AM local midnight auto-update** |
+| [`Stickers/`](Stickers/) | Transparent PNG AI sticker generation backend (`server.py` with Photoroom / remove.bg / `rembg` / Pillow alpha-matte pipeline + `Dockerfile` + Capacitor wrapper) |
+| [`supabase/`](supabase/) | PostgreSQL schema & Row Level Security policies (`schema.sql`, `README.md`) for `profiles`, `friendships`, `sticker_packs`, `stickers`, `daily_logs`, and `custom_emoji_requests` |
+| [`friendship-demo/`](friendship-demo/) | Standalone dark-mode Shadcn sandbox verifying Supabase Auth, user search, `friendships` CRUD, and RLS (`status = 'accepted'`) enforcement |
+| [`landing/`](landing/) | Shared styles & interactive widget preview script powering root `index.html` and `landing/index.html` |
+| [`docs/JOURNEY_MAP.md`](docs/JOURNEY_MAP.md) | Comprehensive UX journey map and sequence architecture review |
+| [`emotion-camera/`](emotion-camera/) & [`stickers-web/`](stickers-web/) | Original standalone prototype modules preserved for reference |
+| [`LICENSE`](LICENSE) | MIT License |
 
 ---
 
@@ -73,12 +104,18 @@ python3 -m http.server 4174
 ```
 
 Then open:
+- **Root Landing Page (GitHub Pages view):** `http://localhost:4174/`
 - **Unified Persona App:** `http://localhost:4174/persona-daily-web/`
-- **Marketing Landing Page:** `http://localhost:4174/landing/`
 - **Standalone Friendship Sandbox:** `http://localhost:4174/friendship-demo/`
 
 ### Optional Cloud & Backend Setup
 
-1. **Supabase Cloud Sync:** Execute [`supabase/schema.sql`](supabase/schema.sql) in your Supabase SQL Editor, then paste your Project URL and Anon Key in **Settings -> Supabase Cloud Sync**.
-2. **Transparent AI Backend:** Run `python3 Stickers/server.py` (optionally setting `PHOTOROOM_API_KEY` or `REMOVE_BG_API_KEY`) to enable server-side background removal at `http://localhost:8081/api/generate`.
+1. **Supabase Cloud Sync:** Run [`supabase/schema.sql`](supabase/schema.sql) in your Supabase SQL Editor, then paste your Project URL and Anon Key under **Settings -> Supabase Cloud Sync**.
+2. **Transparent AI Backend:** Run `python3 Stickers/server.py` (optionally setting `PHOTOROOM_API_KEY` or `REMOVE_BG_API_KEY`) to serve `/api/generate` on `http://localhost:8081`.
 3. **Android Build:** Inside `persona-daily/`, run `npm install && npx cap sync android` and open in Android Studio.
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [`LICENSE`](LICENSE) file for details.
