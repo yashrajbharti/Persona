@@ -45,9 +45,14 @@ public class Server {
                 pathStr = pathStr.substring(1);
             }
 
-            // Clean path to prevent traversal attacks
-            pathStr = pathStr.replace("..", "");
-            Path filePath = Paths.get("./www", pathStr);
+            // Secure path normalization to prevent path traversal attacks
+            Path rootDir = Paths.get("./www").toAbsolutePath().normalize();
+            Path filePath = rootDir.resolve(pathStr).normalize();
+            if (!filePath.startsWith(rootDir)) {
+                sendCorsHeaders(exchange);
+                exchange.sendResponseHeaders(403, -1);
+                return;
+            }
 
             if (!Files.exists(filePath) || Files.isDirectory(filePath)) {
                 String response = "404 Not Found";
@@ -139,7 +144,9 @@ public class Server {
                 os.close();
 
             } catch (Exception e) {
-                String errResponse = "{\"error\":\"" + e.getMessage() + "\"}";
+                String safeMsg = (e.getMessage() == null ? "Generation error" : e.getMessage())
+                        .replace("\\", "\\\\").replace("\"", "\\\"");
+                String errResponse = "{\"error\":\"" + safeMsg + "\"}";
                 sendCorsHeaders(exchange);
                 exchange.getResponseHeaders().set("Content-Type", "application/json");
                 byte[] errBytes = errResponse.getBytes(StandardCharsets.UTF_8);

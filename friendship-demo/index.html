@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persona — Standalone Supabase Friendship Demo</title>
+  <meta name="description" content="Isolated proof-of-concept sandbox for Supabase Auth, Friendships CRUD, RLS enforcement, and dark-mode Shadcn UI.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <header class="sandbox-header">
+    <div class="header-inner">
+      <div class="header-title-group">
+        <span class="sandbox-badge">TEST SANDBOX · #13 &amp; #14</span>
+        <h1>Supabase Friendship Demo</h1>
+        <p class="subtitle">Isolated verification for Auth, <code>friendships</code> table CRUD, and RLS (<code>status = 'accepted'</code>)</p>
+      </div>
+      <div class="header-links">
+        <a href="../persona-daily-web/index.html" class="btn btn-outline btn-sm">&larr; Back to Persona App</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="sandbox-container">
+
+    <!-- Connection & Mode Banner -->
+    <section class="card connection-card">
+      <div class="card-header-row">
+        <div>
+          <h2>Backend Connection</h2>
+          <p class="muted">Test instantly with Simulated Multi-User Sandbox Mode or connect your live Supabase project</p>
+        </div>
+        <span id="mode-pill" class="pill pill-amber">Local Sandbox Mode</span>
+      </div>
+
+      <div class="connection-grid">
+        <!-- Quick Simulated User Switcher (for offline / zero-config testing) -->
+        <div class="subcard">
+          <div class="subcard-label">Active Sandbox User (Switch Perspectives)</div>
+          <div class="user-switcher" id="sandbox-user-switcher" role="tablist">
+            <button type="button" class="switcher-btn active" data-sim-user="u-maya">@maya</button>
+            <button type="button" class="switcher-btn" data-sim-user="u-alex">@alex</button>
+            <button type="button" class="switcher-btn" data-sim-user="u-jordan">@jordan</button>
+          </div>
+          <p class="tiny-hint" id="active-user-meta">Signed in as Maya Lin (maya@persona.app)</p>
+        </div>
+
+        <!-- Optional Live Supabase Project Connection -->
+        <form id="supabase-connect-form" class="subcard connect-form">
+          <div class="subcard-label">Live Supabase Project (Optional)</div>
+          <div class="connect-inputs">
+            <input id="sb-url" class="input" type="url" placeholder="https://xxxx.supabase.co">
+            <input id="sb-key" class="input" type="password" placeholder="Anon Public Key">
+            <button type="submit" class="btn btn-outline btn-sm">Connect</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Live Auth Panel (shown cleanly when Supabase connected, or toggleable to test Sign Up/In) -->
+    <section class="card auth-strip-card">
+      <div class="card-header-row">
+        <div>
+          <h2>Authentication</h2>
+          <p class="muted">Sign up a new test user or log in with email &amp; password</p>
+        </div>
+        <div class="segmented" id="auth-tabs">
+          <button type="button" class="seg-btn active" data-mode="login">Log In</button>
+          <button type="button" class="seg-btn" data-mode="signup">Sign Up</button>
+        </div>
+      </div>
+
+      <form id="auth-form" class="auth-inline-form">
+        <input id="auth-username" class="input" type="text" placeholder="username (e.g. sam)" style="display: none;">
+        <input id="auth-email" class="input" type="email" placeholder="email@persona.app" required>
+        <input id="auth-password" class="input" type="password" placeholder="Password (min 6 chars)" minlength="6" required>
+        <button type="submit" id="auth-submit-btn" class="btn btn-primary">Log In</button>
+      </form>
+    </section>
+
+    <!-- Main 2-Column Friendship Workflow -->
+    <div class="sandbox-grid">
+
+      <!-- Left Column: Search + Pending Requests -->
+      <div class="stack">
+        <!-- Search Users Card -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Find Users</h2>
+            <p class="muted">Search by username or email and send a <code>pending</code> friend request</p>
+          </div>
+
+          <form id="search-form" class="search-row">
+            <input id="search-input" class="input" type="search" placeholder='Search username or email (e.g. "jordan", "alex")...' autocomplete="off">
+            <button type="submit" class="btn btn-outline">Search</button>
+          </form>
+
+          <div id="search-results" class="item-list"></div>
+        </section>
+
+        <!-- Pending Requests Card (Issue #14 distinct card section) -->
+        <section class="card">
+          <div class="card-header-row">
+            <div>
+              <h2>Pending Requests</h2>
+              <p class="muted">Incoming requests can be accepted or declined</p>
+            </div>
+            <span id="pending-badge" class="pill">0</span>
+          </div>
+
+          <div class="section-sublabel">Incoming</div>
+          <div id="incoming-list" class="item-list"></div>
+
+          <div class="section-sublabel" style="margin-top: 1rem;">Sent (Outgoing)</div>
+          <div id="outgoing-list" class="item-list"></div>
+        </section>
+      </div>
+
+      <!-- Right Column: Confirmed Friends + RLS Verifier -->
+      <div class="stack">
+        <!-- Confirmed Friends Card (Issue #14 distinct card section) -->
+        <section class="card">
+          <div class="card-header-row">
+            <div>
+              <h2>Confirmed Friends</h2>
+              <p class="muted">Rows where <code>status = 'accepted'</code></p>
+            </div>
+            <span id="friends-badge" class="pill">0</span>
+          </div>
+
+          <div id="confirmed-list" class="item-list"></div>
+        </section>
+
+        <!-- RLS Policy Enforcement Verifier (Issue #13) -->
+        <section class="card rls-card">
+          <div class="card-header-row">
+            <div>
+              <h2>RLS Data Access Verifier</h2>
+              <p class="muted">Verifies reading <code>daily_logs</code> succeeds ONLY when <code>status = 'accepted'</code></p>
+            </div>
+            <span class="pill pill-green">RLS Active</span>
+          </div>
+
+          <div id="rls-test-list" class="item-list"></div>
+
+          <details class="rls-sql-details">
+            <summary>View Supabase RLS Policy SQL</summary>
+            <pre><code>CREATE POLICY "daily_logs_select_self_or_friends"
+  ON public.daily_logs FOR SELECT
+  USING (
+    auth.uid() = user_id
+    OR EXISTS (
+      SELECT 1 FROM public.friendships f
+      WHERE f.status = 'accepted'
+        AND (
+          (f.sender_id = auth.uid() AND f.receiver_id = user_id)
+          OR (f.receiver_id = auth.uid() AND f.sender_id = user_id)
+        )
+    )
+  );</code></pre>
+          </details>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>

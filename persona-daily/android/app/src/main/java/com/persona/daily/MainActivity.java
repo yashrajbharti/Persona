@@ -8,5 +8,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(WidgetDataPlugin.class);
         super.onCreate(savedInstanceState);
+        // Ensure midnight widget refresh is armed whenever app starts
+        WidgetProvider.scheduleMidnightUpdate(getApplicationContext());
     }
 }

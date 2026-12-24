@@ -1,2 +1,4 @@
-# This project uses Python's built-in standard libraries (http.server, socketserver, urllib).
-# No external pip package installations are required!
+# Core transparent background matting fallback
+Pillow>=10.0.0
+# Optional local neural background removal (uncomment to enable U2-Net rembg locally):
+# rembg>=2.0.50

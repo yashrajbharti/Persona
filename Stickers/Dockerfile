@@ -1,12 +1,12 @@
-FROM python:3.9-slim
+FROM python:3.11-slim
 
 WORKDIR /app
 
-# Copy all project files into the container
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
 COPY . .
 
-# Expose port 8081 for the HTTP server
 EXPOSE 8081
 
-# Start the python backend/static server
-CMD ["python", "server.py"]
+CMD ["python3", "server.py"]

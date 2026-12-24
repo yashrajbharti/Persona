@@ -2,212 +2,768 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Persona Daily</title>
-  <meta name="description" content="Minimalist calendar and home screen widget status log tracker for Project Persona.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Persona — Unified Emotion Logger & AI Sticker Studio</title>
+  <meta name="description" content="Unified biometric mood tracker, AI transparent sticker studio, social mood widgets, and custom avatar packs for Project Persona.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./style.css">
-  
+  <link rel="stylesheet" href="./style.css?v=3">
+
   <!-- PWA Meta Tags & Manifest -->
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#09090b">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Persona Daily">
-
-  <!-- Font Awesome CDN -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <meta name="apple-mobile-web-app-title" content="Persona">
 </head>
 <body>
 
-  <!-- Main Container -->
-  <div class="dashboard-shell">
-    
-
-    <!-- Main Dashboard Grid -->
-    <main class="dashboard-grid">
-      
-      <!-- Left Column: Calendar Panel -->
-      <section class="panel calendar-panel">
-        <div class="panel-header">
-          <h2>Mood Calendar</h2>
-          <span class="panel-desc">Select today to log your mood</span>
+  <!-- Top Application Header -->
+  <header class="app-topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+            <line x1="9" y1="9" x2="9.01" y2="9"/>
+            <line x1="15" y1="9" x2="15.01" y2="9"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">Persona</span>
+          <span id="topbar-pack-pill" class="brand-pack-pill">Persona Classic</span>
         </div>
-        
-        <!-- Calendar Widget Wrapper -->
-        <div class="shadcn-calendar">
-          <!-- Month Control Header -->
-          <div class="calendar-header">
-            <button id="prev-month-btn" class="nav-btn" aria-label="Previous Month">
-              <i class="fa-solid fa-chevron-left"></i>
-            </button>
-            <h3 id="current-month-label" class="month-label">August 2026</h3>
-            <button id="next-month-btn" class="nav-btn" aria-label="Next Month">
-              <i class="fa-solid fa-chevron-right"></i>
-            </button>
-          </div>
-          
-          <!-- Calendar Body -->
-          <div class="calendar-body">
-            <!-- Weekdays Row -->
-            <div class="weekdays-grid">
-              <span>Su</span>
-              <span>Mo</span>
-              <span>Tu</span>
-              <span>We</span>
-              <span>Th</span>
-              <span>Fr</span>
-              <span>Sa</span>
-            </div>
-            
-            <!-- Days Grid -->
-            <div id="days-grid" class="days-grid">
-              <!-- Dynamically populated by main.js -->
-            </div>
-          </div>
-        </div>
-      </section>
+      </div>
 
-      <!-- Right Column: Widget & Insights -->
-      <section class="panel widget-sidebar">
-        
-        <!-- OS Widget Emulator -->
-        <div class="panel-section">
-          <div class="panel-header">
-            <h2>OS Widget Preview</h2>
-            <span class="panel-desc">Last 7 days status trend</span>
+      <div class="topbar-actions">
+        <a href="../landing/index.html" class="topbar-link" title="Marketing Landing Page">About</a>
+        <a href="../friendship-demo/index.html" class="topbar-link" title="Standalone Friendship Sandbox">Sandbox</a>
+        <button id="sync-status-pill" class="status-pill" type="button" title="Cloud sync settings">
+          <span class="status-dot status-local" id="sync-status-dot"></span>
+          <span id="sync-status-label">Local Demo</span>
+        </button>
+        <button id="auth-trigger-btn" class="btn btn-outline btn-sm" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span id="auth-trigger-label">@you</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Shell -->
+  <div class="app-shell">
+
+    <!-- ==================== VIEW 1: DAILY LOGGER ==================== -->
+    <section id="view-daily" class="app-view active" data-view="daily">
+      <div class="dashboard-grid">
+
+        <!-- Left Column: Mood Calendar -->
+        <section class="panel calendar-panel">
+          <div class="panel-header-row">
+            <div class="panel-header">
+              <h2>Mood Calendar</h2>
+              <span class="panel-desc">Select today to log, edit, or scan your emotion</span>
+            </div>
+            <div class="panel-header-actions">
+              <button id="quick-scan-btn" class="btn btn-outline btn-sm" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+                Scan Face
+              </button>
+              <button id="quick-log-btn" class="btn btn-primary btn-sm" type="button">Log Today</button>
+            </div>
           </div>
-          
-          <div class="os-widget-wrapper">
-            <div class="widget-header-row">
-              <div class="widget-meta">
-                <i class="fa-solid fa-face-smile widget-icon"></i>
-                <span class="widget-title">Mood Trend</span>
+
+          <div class="shadcn-calendar">
+            <div class="calendar-header">
+              <button id="prev-month-btn" class="nav-btn" type="button" aria-label="Previous Month">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <h3 id="current-month-label" class="month-label">Month Year</h3>
+              <button id="next-month-btn" class="nav-btn" type="button" aria-label="Next Month">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+
+            <div class="calendar-body">
+              <div class="weekdays-grid">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
               </div>
-              <span class="widget-subtitle">Home Screen</span>
-            </div>
-            
-            <!-- Horizontal Widget Days Container -->
-            <div id="widget-days-container" class="widget-days-container">
-              <!-- Dynamically populated by main.js -->
+              <div id="days-grid" class="days-grid"></div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Analytics & Insights -->
-        <div class="panel-section">
+        <!-- Right Column: OS Widget Preview & Insights -->
+        <section class="panel widget-sidebar">
+          <div class="panel-section">
+            <div class="panel-header-row">
+              <div class="panel-header">
+                <h2>OS Widget Preview</h2>
+                <span class="panel-desc">7-day home screen status trend</span>
+              </div>
+              <!-- Custom Shadcn Select Menu for Widget Target (Issue #9) -->
+              <div class="custom-select" id="widget-target-select" data-select="widget-target">
+                <button type="button" class="custom-select-trigger" id="widget-target-trigger" aria-haspopup="listbox" aria-expanded="false">
+                  <span id="widget-target-trigger-label">My Mood</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="custom-select-menu" id="widget-target-menu" role="listbox"></div>
+              </div>
+            </div>
+
+            <div class="os-widget-wrapper">
+              <div class="widget-header-row">
+                <div class="widget-meta">
+                  <span class="widget-icon-dot" aria-hidden="true"></span>
+                  <span id="widget-header-title" class="widget-title">Mood Trend</span>
+                </div>
+                <span id="widget-header-subtitle" class="widget-subtitle">Home Screen</span>
+              </div>
+              <div id="widget-days-container" class="widget-days-container"></div>
+              <div class="widget-footer-note">
+                <span class="midnight-badge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span id="midnight-countdown-label">Auto-updates at 12:00 AM local</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-header">
+              <h2>Monthly Insights</h2>
+              <span class="panel-desc">Your logging metrics</span>
+            </div>
+
+            <div class="insights-grid">
+              <div class="insight-card">
+                <span class="card-label">Active Streak</span>
+                <span id="streak-val" class="card-value">0 days</span>
+              </div>
+              <div class="insight-card">
+                <span class="card-label">Logged Days</span>
+                <span id="logged-count-val" class="card-value">0/31</span>
+              </div>
+              <div class="insight-card">
+                <span class="card-label">Dominant Mood</span>
+                <span id="dominant-emotion-val" class="card-value">None</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: STICKERS HUB ==================== -->
+    <section id="view-stickers" class="app-view" data-view="stickers">
+      <div class="panel">
+        <div class="panel-header-row">
           <div class="panel-header">
-            <h2>Monthly Insights</h2>
-            <span class="panel-desc">Your logging metrics</span>
+            <h2>Sticker Studio & Packs</h2>
+            <span class="panel-desc">Browse packs, generate 12-emotion transparent AI stickers, or commission custom avatars</span>
           </div>
-          
-          <div class="insights-grid">
-            <div class="insight-card">
-              <span class="card-label">Active Streak</span>
-              <span id="streak-val" class="card-value">0 days</span>
+          <div class="segmented-tabs" id="stickers-subtabs" role="tablist">
+            <button type="button" class="segmented-tab active" data-subtab="gallery" role="tab" aria-selected="true">Gallery</button>
+            <button type="button" class="segmented-tab" data-subtab="ai-studio" role="tab" aria-selected="false">AI Studio</button>
+            <button type="button" class="segmented-tab" data-subtab="custom-request" role="tab" aria-selected="false">Custom Request</button>
+          </div>
+        </div>
+
+        <!-- Subtab A: Sticker Gallery -->
+        <div id="subtab-gallery" class="subtab-panel active">
+          <div class="gallery-toolbar">
+            <div id="gallery-pack-pills" class="pill-row"></div>
+            <div class="gallery-filters-row">
+              <div id="gallery-category-pills" class="pill-row">
+                <button type="button" class="filter-pill active" data-cat="all">All</button>
+                <button type="button" class="filter-pill" data-cat="positive">Positive</button>
+                <button type="button" class="filter-pill" data-cat="cute">Cute</button>
+                <button type="button" class="filter-pill" data-cat="surprised">Surprised</button>
+                <button type="button" class="filter-pill" data-cat="reactive">Reactive</button>
+                <button type="button" class="filter-pill" data-cat="down">Down</button>
+              </div>
+              <div class="search-input-wrap">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="gallery-search-input" type="search" class="shadcn-input" placeholder="Search stickers..." autocomplete="off">
+              </div>
             </div>
-            <div class="insight-card">
-              <span class="card-label">Logged Days</span>
-              <span id="logged-count-val" class="card-value">0/31</span>
-            </div>
-            <div class="insight-card">
-              <span class="card-label">Dominant Emotion</span>
-              <span id="dominant-emotion-val" class="card-value">None</span>
+          </div>
+
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+
+        <!-- Subtab B: Advanced AI Sticker Studio (Issues #3 & #12) -->
+        <div id="subtab-ai-studio" class="subtab-panel">
+          <div class="studio-layout">
+            <form id="ai-studio-form" class="studio-form-card">
+              <div class="field-group">
+                <label class="field-label" for="ai-pack-name">Pack Name</label>
+                <input id="ai-pack-name" class="shadcn-input" type="text" value="My Cyber Persona Pack" placeholder="e.g. Studio Avatar Pack" required>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ai-prompt-input">Character & Style Prompt</label>
+                <textarea id="ai-prompt-input" class="shadcn-textarea" rows="2" placeholder="Describe your character, outfit, lighting, and vibe...">Minimalist 3D vinyl avatar with glasses, dark hoodie, soft rim light, crisp die-cut sticker</textarea>
+              </div>
+
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label class="field-label">Art Style</label>
+                  <div class="custom-select" id="ai-style-select">
+                    <button type="button" class="custom-select-trigger" id="ai-style-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span id="ai-style-trigger-label">3D Vinyl</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="custom-select-menu" id="ai-style-menu" role="listbox">
+                      <button type="button" class="custom-select-option selected" data-value="3d-vinyl">3D Vinyl</button>
+                      <button type="button" class="custom-select-option" data-value="chibi-anime">Chibi Anime</button>
+                      <button type="button" class="custom-select-option" data-value="flat-vector">Flat Vector</button>
+                      <button type="button" class="custom-select-option" data-value="clay">Soft Clay</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label">Selfie Reference (img2img)</label>
+                  <div class="upload-inline-row">
+                    <label class="btn btn-outline btn-sm upload-label" for="ai-ref-upload">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      Upload Selfie
+                    </label>
+                    <input id="ai-ref-upload" type="file" accept="image/*" hidden>
+                    <div id="ai-ref-preview-wrap" class="ref-preview-chip" style="display: none;">
+                      <img id="ai-ref-preview-img" src="" alt="Reference preview">
+                      <button type="button" id="ai-ref-clear-btn" class="chip-clear" aria-label="Remove reference">&times;</button>
+                    </div>
+                    <span id="ai-ref-hint" class="muted-hint">Optional portrait</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label">Emotions to Generate (<span id="ai-emotion-count">12</span> selected)</label>
+                  <div class="inline-mini-actions">
+                    <button type="button" id="ai-select-all-btn" class="text-btn">All 12</button>
+                    <button type="button" id="ai-select-core-btn" class="text-btn">8 Core</button>
+                  </div>
+                </div>
+                <div id="ai-emotion-chips" class="emotion-chips-grid"></div>
+              </div>
+
+              <div class="pipeline-options-box">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="ai-transparent-check" checked disabled>
+                  <span>Transparent PNG alpha-matte pipeline enabled</span>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" id="ai-use-backend-check">
+                  <span>Route via <code>/api/generate</code> backend (falls back locally if offline)</span>
+                </label>
+              </div>
+
+              <div class="studio-submit-row">
+                <button type="submit" id="ai-generate-btn" class="btn btn-primary btn-full">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                  Generate Transparent Sticker Pack
+                </button>
+              </div>
+
+              <div id="ai-progress-wrap" class="progress-wrap" style="display: none;">
+                <div class="progress-meta">
+                  <span id="ai-progress-text">Synthesizing...</span>
+                  <span id="ai-progress-pct">0%</span>
+                </div>
+                <div class="progress-track"><div id="ai-progress-bar" class="progress-fill"></div></div>
+              </div>
+            </form>
+
+            <div class="studio-output-card">
+              <div class="panel-header-row">
+                <div class="panel-header">
+                  <h3>Generated Transparent PNGs</h3>
+                  <span id="ai-output-subtitle" class="panel-desc">Checkerboard background verifies clean alpha transparency</span>
+                </div>
+                <button type="button" id="ai-save-pack-btn" class="btn btn-primary btn-sm" disabled>
+                  Save &amp; Activate Pack
+                </button>
+              </div>
+              <div id="ai-output-grid" class="ai-output-grid">
+                <div class="empty-state-box">
+                  <p>Select emotions and click <strong>Generate Transparent Sticker Pack</strong> to build a 12-sticker transparent PNG avatar pack.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </section>
 
-    </main>
+        <!-- Subtab C: Request Custom Emojis Paid Async Service (Issue #11) -->
+        <div id="subtab-custom-request" class="subtab-panel">
+          <div class="custom-service-layout">
+            <form id="custom-order-form" class="studio-form-card">
+              <div class="panel-header">
+                <h3>Commission Custom Avatar Pack</h3>
+                <span class="panel-desc">Upload 1–5 selfies for artist-finished, studio-lit transparent PNG emotions</span>
+              </div>
+
+              <div class="tier-selector-grid" id="custom-tier-grid">
+                <button type="button" class="tier-card active" data-tier="studio-12">
+                  <div class="tier-top">
+                    <span class="tier-name">Studio 12-Pack</span>
+                    <span class="tier-price">$9</span>
+                  </div>
+                  <p class="tier-desc">12 core transparent PNG moods, 24h turnaround</p>
+                </button>
+                <button type="button" class="tier-card" data-tier="pro-36">
+                  <div class="tier-top">
+                    <span class="tier-name">Pro 36-Pack</span>
+                    <span class="tier-price">$19</span>
+                  </div>
+                  <p class="tier-desc">Full 36-emotion Persona set + widget optimization</p>
+                </button>
+              </div>
+
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="custom-pack-name">Pack Name</label>
+                  <input id="custom-pack-name" class="shadcn-input" type="text" placeholder="e.g. Alex Studio Pack" required>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Visual Direction</label>
+                  <div class="custom-select" id="custom-style-select">
+                    <button type="button" class="custom-select-trigger" id="custom-style-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span id="custom-style-trigger-label">3D Vinyl Studio</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="custom-select-menu" id="custom-style-menu" role="listbox">
+                      <button type="button" class="custom-select-option selected" data-value="3D Vinyl Studio">3D Vinyl Studio</button>
+                      <button type="button" class="custom-select-option" data-value="Anime Chibi">Anime Chibi</button>
+                      <button type="button" class="custom-select-option" data-value="Minimalist Vector">Minimalist Vector</button>
+                      <button type="button" class="custom-select-option" data-value="Pixar Clay">Pixar Clay</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label">Selfie Reference Photos (1–5 images)</label>
+                  <button type="button" id="custom-add-sample-btn" class="text-btn">+ Add Sample Ref</button>
+                </div>
+                <label class="upload-dropzone" for="custom-refs-input">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>Click to upload front &amp; side portrait photos</span>
+                </label>
+                <input id="custom-refs-input" type="file" accept="image/*" multiple hidden>
+                <div id="custom-refs-list" class="ref-thumbs-row"></div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="custom-notes-input">Accessories / Style Notes</label>
+                <textarea id="custom-notes-input" class="shadcn-textarea" rows="2" placeholder="Glasses, hair color, favorite hoodie, subtle accessories..."></textarea>
+              </div>
+
+              <button type="submit" id="custom-order-submit-btn" class="btn btn-primary btn-full">
+                Submit Custom Emoji Request · $9
+              </button>
+            </form>
+
+            <div class="studio-output-card">
+              <div class="panel-header">
+                <h3>Order Status Tracker</h3>
+                <span class="panel-desc">Track async artist &amp; pipeline processing stages</span>
+              </div>
+              <div id="custom-orders-list" class="orders-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SOCIAL & FRIENDS ==================== -->
+    <section id="view-social" class="app-view" data-view="social">
+      <div class="social-grid">
+        <!-- Left: Friends' Today Mood Dashboard (Issue #9) -->
+        <section class="panel">
+          <div class="panel-header-row">
+            <div class="panel-header">
+              <h2>Friends' Daily Moods</h2>
+              <span class="panel-desc">Pin any confirmed friend to your home screen widget</span>
+            </div>
+            <span id="friends-count-badge" class="count-badge">0 friends</span>
+          </div>
+          <div id="friends-mood-list" class="friends-mood-list"></div>
+        </section>
+
+        <!-- Right: Search Users + Pending Requests (Issue #8) -->
+        <div class="social-side-stack">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Find Friends</h2>
+              <span class="panel-desc">Search by username or email</span>
+            </div>
+            <form id="friend-search-form" class="search-form-row">
+              <input id="friend-search-input" type="search" class="shadcn-input" placeholder='Search @username or email (try "jordan")...' autocomplete="off">
+              <button type="submit" class="btn btn-outline">Search</button>
+            </form>
+            <div id="friend-search-results" class="request-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header-row">
+              <div class="panel-header">
+                <h2>Friend Requests</h2>
+                <span class="panel-desc">Incoming &amp; outgoing connections</span>
+              </div>
+              <span id="pending-count-badge" class="count-badge">0 pending</span>
+            </div>
+            <div id="friend-requests-list" class="request-list"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: SETTINGS & PACKS ==================== -->
+    <section id="view-settings" class="app-view" data-view="settings">
+      <div class="settings-grid">
+
+        <!-- Sticker Packs Manager (Issue #5) -->
+        <section class="panel">
+          <div class="panel-header-row">
+            <div class="panel-header">
+              <h2>Sticker Packs</h2>
+              <span class="panel-desc">Download for offline use and choose your active logger pack</span>
+            </div>
+            <button type="button" id="settings-open-ai-btn" class="btn btn-outline btn-sm">+ Create AI Pack</button>
+          </div>
+          <div id="settings-packs-list" class="packs-list"></div>
+        </section>
+
+        <!-- Right Stack: Account, Widget Config, Supabase Sync, Custom Emojis -->
+        <div class="social-side-stack">
+
+          <!-- Account Card (Issue #7) -->
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Account</h2>
+              <span class="panel-desc">Sign in with Google or email to sync across devices</span>
+            </div>
+            <div class="account-summary-row">
+              <div class="account-avatar" id="settings-account-avatar">Y</div>
+              <div class="account-info">
+                <strong id="settings-account-name">You (Local Demo)</strong>
+                <span id="settings-account-meta" class="muted-hint">@you · demo</span>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="settings-auth-btn" class="btn btn-primary btn-sm">Sign In / Switch</button>
+              <button type="button" id="settings-signout-btn" class="btn btn-outline btn-sm">Sign Out</button>
+            </div>
+          </section>
+
+          <!-- Widget & Midnight Sync (Issues #9 & #15) -->
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Home Screen Widget</h2>
+              <span class="panel-desc">Automatic 12:00 AM local rollover &amp; Android bridge sync</span>
+            </div>
+            <div class="setting-inline-row">
+              <div>
+                <div class="setting-title">Active Widget Feed</div>
+                <div id="settings-widget-target-text" class="muted-hint">My Mood</div>
+              </div>
+              <button type="button" id="settings-sync-widget-btn" class="btn btn-outline btn-sm">Sync Widget Now</button>
+            </div>
+          </section>
+
+          <!-- Supabase Backend Config (Issue #4) -->
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Supabase Cloud Sync</h2>
+              <span class="panel-desc">Connect your Supabase project or stay in Local Demo Mode</span>
+            </div>
+            <form id="supabase-config-form" class="stack-form">
+              <div class="field-group">
+                <label class="field-label" for="supabase-url-input">Project URL</label>
+                <input id="supabase-url-input" class="shadcn-input" type="url" placeholder="https://your-project.supabase.co">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="supabase-key-input">Anon Public Key</label>
+                <input id="supabase-key-input" class="shadcn-input" type="password" placeholder="eyJhbGciOiJIUzI1NiIs...">
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary btn-sm">Connect Supabase</button>
+                <button type="button" id="supabase-disconnect-btn" class="btn btn-outline btn-sm">Use Local Demo</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Custom Paid Emoji Pack Upsell Shortcut (Issue #11) -->
+          <section class="panel highlight-panel">
+            <div class="panel-header">
+              <h2>Request Custom Emojis</h2>
+              <span class="panel-desc">Commission a bespoke transparent PNG avatar pack from your selfies</span>
+            </div>
+            <button type="button" id="settings-custom-request-btn" class="btn btn-primary btn-sm">
+              Open Custom Pack Request &rarr;
+            </button>
+          </section>
+        </div>
+
+      </div>
+    </section>
+
   </div>
 
-  <!-- Modal 1: Today's Mood Logger Modal -->
-  <div id="logger-modal" class="modal-overlay" style="display: none;">
+  <!-- ==================== UNIFIED BOTTOM NAVIGATION BAR (Issue #1) ==================== -->
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <div class="bottom-nav-inner">
+      <button type="button" class="bottom-nav-item active" data-nav="daily">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+          <line x1="16" x2="16" y1="2" y2="6"/>
+          <line x1="8" x2="8" y1="2" y2="6"/>
+          <line x1="3" x2="21" y1="10" y2="10"/>
+        </svg>
+        <span>Daily</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-nav="stickers">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+          <line x1="9" x2="9.01" y1="9" y2="9"/>
+          <line x1="15" x2="15.01" y1="9" y2="9"/>
+        </svg>
+        <span>Stickers</span>
+      </button>
+
+      <!-- Prominent Center Biometric Camera Button -->
+      <div class="bottom-nav-center-slot">
+        <button type="button" id="nav-camera-btn" class="nav-camera-fab" aria-label="Launch Biometric Emotion Camera" title="Scan Mood with Biometric Camera">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+            <circle cx="12" cy="13" r="3"/>
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" class="bottom-nav-item" data-nav="social">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span id="nav-social-badge" class="nav-badge" style="display: none;">1</span>
+        </span>
+        <span>Social</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-nav="settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span>Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== FULLSCREEN BIOMETRIC CAMERA OVERLAY (Issue #2) ==================== -->
+  <div id="camera-overlay" class="camera-overlay" style="display: none;" role="dialog" aria-modal="true" aria-label="Biometric Emotion Scanner">
+    <video id="camera-video" class="camera-video" playsinline muted></video>
+    <canvas id="camera-canvas" class="camera-canvas"></canvas>
+
+    <div class="camera-hud-top">
+      <div class="camera-status-pill">
+        <span id="camera-status-dot" class="status-dot status-pending"></span>
+        <span id="camera-status-text">INITIALIZING CAMERA...</span>
+      </div>
+      <div class="camera-top-controls">
+        <button type="button" id="camera-flip-btn" class="hud-icon-btn" aria-label="Flip Camera" title="Flip Camera">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        </button>
+        <button type="button" id="camera-close-btn" class="hud-icon-btn" aria-label="Close Camera" title="Close Camera">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="camera-hud-bottom">
+      <div class="camera-detection-card">
+        <div class="camera-sticker-preview">
+          <img id="camera-detected-img" src="./assets/Happy.png" alt="Detected emotion sticker">
+        </div>
+        <div class="camera-detection-meta">
+          <div class="camera-emotion-row">
+            <span id="camera-detected-emotion" class="camera-emotion-name">Happy</span>
+            <span id="camera-confidence-pct" class="camera-confidence-tag">91%</span>
+          </div>
+          <div class="progress-track">
+            <div id="camera-confidence-bar" class="progress-fill" style="width: 91%;"></div>
+          </div>
+          <span class="muted-hint">Rolling 10-frame biometric stabilization</span>
+        </div>
+        <button type="button" id="camera-use-btn" class="btn btn-primary">
+          Use This Mood
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 1: LOG TODAY'S MOOD ==================== -->
+  <div id="logger-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-header">
         <div>
           <h3>Log Today's Mood</h3>
-          <p id="logger-date-label" class="modal-subtitle">August 9, 2026</p>
+          <p id="logger-date-label" class="modal-subtitle">Today</p>
         </div>
-        <button id="logger-close-btn" class="modal-close-btn" aria-label="Close modal">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button type="button" id="logger-close-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
       </div>
 
       <div class="modal-body scrollable">
-        <label class="section-title">Select your sticker character:</label>
-        
-        <!-- Category Filter Tabs in Modal -->
-        <div id="modal-categories-container" class="modal-tabs-list">
-          <button class="modal-tab active" data-category="all">All</button>
-          <button class="modal-tab" data-category="positive">Positive</button>
-          <button class="modal-tab" data-category="down">Down</button>
-          <button class="modal-tab" data-category="reactive">Reactive</button>
-          <button class="modal-tab" data-category="cute">Cute</button>
-          <button class="modal-tab" data-category="surprised">Surprised</button>
+        <div class="field-label-row">
+          <label class="section-title">Select your sticker (<span id="logger-active-pack-name">Persona Classic</span>):</label>
+          <span id="logger-biometric-badge" class="biometric-pill" style="display: none;">Biometric Match</span>
         </div>
 
-        <!-- 36 Stickers Grid -->
-        <div id="stickers-selector-grid" class="stickers-selector-grid">
-          <!-- Dynamically populated by main.js -->
+        <div id="modal-categories-container" class="modal-tabs-list">
+          <button type="button" class="modal-tab active" data-category="all">All</button>
+          <button type="button" class="modal-tab" data-category="positive">Positive</button>
+          <button type="button" class="modal-tab" data-category="cute">Cute</button>
+          <button type="button" class="modal-tab" data-category="surprised">Surprised</button>
+          <button type="button" class="modal-tab" data-category="reactive">Reactive</button>
+          <button type="button" class="modal-tab" data-category="down">Down</button>
         </div>
+
+        <div id="stickers-selector-grid" class="stickers-selector-grid"></div>
 
         <div class="comment-field-wrapper">
-          <label for="logger-comment-input" class="section-title">Daily status details:</label>
-          <textarea id="logger-comment-input" class="shadcn-textarea" placeholder="How are you feeling today? (e.g. Finished a big refactor, relaxed evening...)"></textarea>
+          <label for="logger-comment-input" class="section-title">Daily status note:</label>
+          <textarea id="logger-comment-input" class="shadcn-textarea" placeholder="How are you feeling today?"></textarea>
         </div>
       </div>
 
       <div class="modal-footer">
-        <button id="logger-cancel-btn" class="btn btn-secondary">Cancel</button>
-        <button id="logger-submit-btn" class="btn btn-primary" disabled>
-          <i class="fa-solid fa-check"></i> Save Entry
-        </button>
+        <button type="button" id="logger-cancel-btn" class="btn btn-outline">Cancel</button>
+        <button type="button" id="logger-submit-btn" class="btn btn-primary" disabled>Save Entry</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal 2: Read-Only Mood Details Modal -->
-  <div id="details-modal" class="modal-overlay" style="display: none;">
-    <div class="modal-card">
+  <!-- ==================== MODAL 2: PAST MOOD DETAILS ==================== -->
+  <div id="details-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-sm">
       <div class="modal-header">
         <div>
           <h3>Daily Mood Summary</h3>
-          <p id="details-date-label" class="modal-subtitle">August 8, 2026</p>
+          <p id="details-date-label" class="modal-subtitle">Date</p>
         </div>
-        <button id="details-close-btn" class="modal-close-btn" aria-label="Close modal">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button type="button" id="details-close-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
       </div>
 
       <div class="modal-body centered-body">
-        <div class="details-sticker-frame">
-          <img id="details-sticker-img" src="" alt="Logged mood sticker" />
+        <div class="details-sticker-frame" id="details-sticker-frame">
+          <img id="details-sticker-img" src="" alt="Logged mood sticker">
         </div>
-        
         <h4 id="details-emotion-title" class="details-emotion-title">Happy</h4>
-        
         <div class="details-quote-block">
-          <i class="fa-solid fa-quote-left quote-icon-left"></i>
-          <p id="details-comment-text" class="details-comment-text">Logged status comment text.</p>
-          <i class="fa-solid fa-quote-right quote-icon-right"></i>
+          <p id="details-comment-text" class="details-comment-text"></p>
         </div>
-
-        <div class="badge-locked">
-          <i class="fa-solid fa-lock"></i> Submitted Status (Locked)
-        </div>
+        <div class="badge-locked">Submitted Status (Locked)</div>
       </div>
 
       <div class="modal-footer">
-        <button id="details-dismiss-btn" class="btn btn-secondary btn-full">Close</button>
+        <button type="button" id="details-dismiss-btn" class="btn btn-outline btn-full">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- Global Toast Element -->
-  <div id="toast-container" class="toast-container"></div>
+  <!-- ==================== MODAL 3: STICKER PREVIEW ==================== -->
+  <div id="sticker-preview-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <h3 id="preview-sticker-name">Sticker</h3>
+          <p id="preview-sticker-pack" class="modal-subtitle">Persona Classic</p>
+        </div>
+        <button type="button" id="preview-close-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
 
-  <script src="./main.js" type="module"></script>
+      <div class="modal-body centered-body">
+        <div class="preview-checker-frame" id="preview-sticker-visual"></div>
+      </div>
+
+      <div class="modal-footer modal-footer-wrap">
+        <button type="button" id="preview-copy-btn" class="btn btn-outline btn-sm">Copy</button>
+        <button type="button" id="preview-download-btn" class="btn btn-outline btn-sm">Download PNG</button>
+        <button type="button" id="preview-log-btn" class="btn btn-primary btn-sm">Log as Today's Mood</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: AUTHENTICATION (Issue #7) ==================== -->
+  <div id="auth-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <h3>Persona Account</h3>
+          <p class="modal-subtitle">Sync daily moods, sticker packs &amp; friends</p>
+        </div>
+        <button type="button" id="auth-close-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <button type="button" id="auth-google-btn" class="btn btn-outline btn-full google-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          </svg>
+          Continue with Google
+        </button>
+
+        <div class="auth-divider"><span>or continue with email</span></div>
+
+        <div class="segmented-tabs segmented-full" id="auth-mode-tabs">
+          <button type="button" class="segmented-tab active" data-auth-mode="signin">Sign In</button>
+          <button type="button" class="segmented-tab" data-auth-mode="signup">Sign Up</button>
+        </div>
+
+        <form id="auth-form" class="stack-form">
+          <div class="field-group" id="auth-username-group" style="display: none;">
+            <label class="field-label" for="auth-username-input">Username</label>
+            <input id="auth-username-input" class="shadcn-input" type="text" placeholder="e.g. yashraj">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="auth-email-input">Email</label>
+            <input id="auth-email-input" class="shadcn-input" type="email" placeholder="you@persona.app" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="auth-password-input">Password</label>
+            <input id="auth-password-input" class="shadcn-input" type="password" placeholder="••••••••" minlength="6" required>
+          </div>
+          <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-full">Sign In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Toast Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./main.js?v=3" type="module"></script>
 </body>
 </html>

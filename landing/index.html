@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persona — Biometric Emotion Logger &amp; Custom AI Avatar Widgets</title>
+  <meta name="description" content="Turn your real facial expressions into a minimalist daily mood calendar, live friend home-screen widgets, and custom transparent AI avatar sticker packs.">
+  <link rel="icon" type="image/svg+xml" href="../persona-daily-web/favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </span>
+        <span class="brand-title">Persona</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Landing Navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#custom-packs">Custom Packs</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="../friendship-demo/index.html" class="btn btn-ghost btn-sm">Friends Sandbox</a>
+        <a href="../persona-daily-web/index.html" class="btn btn-primary btn-sm">Launch App &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-pill">Unified Biometric Logger · Live Social Widgets · Custom AI Packs</span>
+          <h1>Your real mood, as your own <span class="text-gradient">avatar sticker</span> on every home screen.</h1>
+          <p class="hero-lead">
+            Persona reads your facial expression with on-device MediaPipe tracking, logs your daily status in two seconds, and syncs live 7-day mood widgets with your closest friends — updating automatically at midnight.
+          </p>
+          <div class="hero-actions">
+            <a href="../persona-daily-web/index.html" class="btn btn-primary btn-lg">Open Unified App</a>
+            <a href="#custom-packs" class="btn btn-outline btn-lg">Get a Custom Avatar Pack</a>
+          </div>
+          <div class="hero-metrics">
+            <div><strong>36+</strong><span>Expressive stickers</span></div>
+            <div><strong>12:00 AM</strong><span>Auto widget rollover</span></div>
+            <div><strong>RLS</strong><span>Friends-only privacy</span></div>
+          </div>
+        </div>
+
+        <!-- Interactive OS Widget Showcase Card -->
+        <div class="hero-visual-card">
+          <div class="mockup-topbar">
+            <span class="mockup-title">Live Home Screen Widget</span>
+            <div class="mockup-switcher" id="hero-widget-switcher" role="tablist">
+              <button type="button" class="switcher-pill active" data-feed="self">My Mood</button>
+              <button type="button" class="switcher-pill" data-feed="maya">Maya Lin</button>
+              <button type="button" class="switcher-pill" data-feed="alex">Alex Rivera</button>
+            </div>
+          </div>
+
+          <div class="os-widget-demo">
+            <div class="widget-top">
+              <div class="widget-dot-title">
+                <span class="live-dot"></span>
+                <span id="demo-widget-title">Mood Trend</span>
+              </div>
+              <span id="demo-widget-sub" class="widget-tag">Home Screen</span>
+            </div>
+            <div id="demo-widget-days" class="widget-strip"></div>
+          </div>
+
+          <div class="hero-sticker-ribbon" aria-label="Sample Persona stickers">
+            <img src="../persona-daily-web/assets/Wonderful%20smile.png" alt="Wonderful smile sticker">
+            <img src="../persona-daily-web/assets/In%20love.png" alt="In love sticker">
+            <img src="../persona-daily-web/assets/Swaggy.png" alt="Swaggy sticker">
+            <img src="../persona-daily-web/assets/Wow.png" alt="Wow sticker">
+            <img src="../persona-daily-web/assets/Cute%20wink.png" alt="Cute wink sticker">
+            <img src="../persona-daily-web/assets/Relaxed.png" alt="Relaxed sticker">
+          </div>
+          <p class="mockup-caption">Tap any feed above to preview how your home screen widget switches between your mood and your friends' daily logs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3-STEP FLOW ==================== -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow-pill">Simple Daily Ritual</span>
+          <h2>From face scan to home screen in three taps</h2>
+          <p>Designed to feel effortless on mobile and desktop — zero clutter, pure dark-mode clarity.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Tap the Center Camera</h3>
+            <p>Press the prominent center camera button on the unified bottom navigation bar. MediaPipe Face Mesh stabilizes your expression across 10 frames for zero-flicker accuracy.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Confirm or Customize</h3>
+            <p>Review your matched avatar sticker from your active pack, swap emotions if you want, and add a short daily reflection note before locking it in.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Pin to Your Home Screen</h3>
+            <p>Watch your 7-day OS widget — or your best friend's live mood widget — stay up to date automatically, rolling over cleanly at 12:00 AM local time.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURES BENTO ==================== -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow-pill">Built for Expression</span>
+          <h2>Everything unified in one minimalist workspace</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <span class="bento-tag">AI Sticker Studio</span>
+            <h3>Selfie-to-Sticker Transparent PNG Pipeline</h3>
+            <p>Upload a selfie reference photo and generate a 12-emotion die-cut avatar pack with clean alpha-channel transparency — no boxy square backgrounds, ready for your calendar and widgets.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-tag">Social Mood Sharing</span>
+            <h3>Friends-Only Privacy via Supabase RLS</h3>
+            <p>Search by username or email, accept incoming requests, and share daily moods strictly with accepted friends protected at the database layer.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-tag">Multiple Packs</span>
+            <h3>Switch &amp; Cache Offline</h3>
+            <p>Download Persona Classic, Noto Animated, OS System Emojis, or your own AI packs locally and switch your active daily logger style anytime.</p>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <span class="bento-tag">Native Android Widget</span>
+            <h3>Midnight Local-Time Auto-Update</h3>
+            <p>Native Android AlarmManager scheduling ensures your home screen widget advances seamlessly at 12:00 AM local time even when you haven't opened the app yet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PREMIUM CUSTOM PACK UPSELL ==================== -->
+    <section id="custom-packs" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow-pill">Custom Avatar Sticker Pack Service</span>
+          <h2>Want stickers that look unmistakably like you?</h2>
+          <p>Start free with instant in-app AI packs, or commission our studio team to craft a cohesive, artist-finished transparent PNG avatar pack from your selfies.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-top">
+              <h3>Instant AI Studio</h3>
+              <div class="price-amt">$0 <span>/ included</span></div>
+            </div>
+            <p class="price-desc">Generate up to 12 transparent PNG emotions instantly inside the app.</p>
+            <ul class="feature-list">
+              <li>Selfie reference img2img blending</li>
+              <li>4 art presets (3D Vinyl, Chibi, Vector, Clay)</li>
+              <li>Instant local activation in Mood Calendar</li>
+              <li>Unlimited daily logging &amp; friend widgets</li>
+            </ul>
+            <a href="../persona-daily-web/index.html#ai-studio" class="btn btn-outline btn-full">Try AI Studio Free</a>
+          </article>
+
+          <article class="price-card price-card-featured">
+            <div class="featured-ribbon">Most Popular</div>
+            <div class="price-top">
+              <h3>Studio 12-Pack</h3>
+              <div class="price-amt">$9 <span>/ one-time</span></div>
+            </div>
+            <p class="price-desc">Artist-refined 12-emotion custom avatar pack delivered straight to your account.</p>
+            <ul class="feature-list">
+              <li>Upload 1–5 selfies + accessory notes</li>
+              <li>Studio lighting &amp; consistent facial likeness</li>
+              <li>Crisp alpha-matted transparent PNGs (1024px)</li>
+              <li>24-hour async delivery + live order tracker</li>
+            </ul>
+            <a href="../persona-daily-web/index.html#custom-request" class="btn btn-primary btn-full">Request Studio 12-Pack</a>
+          </article>
+
+          <article class="price-card">
+            <div class="price-top">
+              <h3>Pro 36-Pack</h3>
+              <div class="price-amt">$19 <span>/ one-time</span></div>
+            </div>
+            <p class="price-desc">Complete 36-emotion custom avatar set matching every Persona Classic mood.</p>
+            <ul class="feature-list">
+              <li>All 36 nuanced moods (Swaggy, Shy, Amazed…)</li>
+              <li>Priority artist QA &amp; widget legibility pass</li>
+              <li>Cloud-synced across web &amp; Android Capacitor</li>
+              <li>Full commercial-free personal PNG export</li>
+            </ul>
+            <a href="../persona-daily-web/index.html#custom-request" class="btn btn-outline btn-full">Request Pro 36-Pack</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section id="faq" class="section section-alt">
+      <div class="container faq-container">
+        <div class="section-head">
+          <span class="eyebrow-pill">FAQ</span>
+          <h2>Common questions</h2>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <details class="faq-item" open>
+            <summary>Does biometric face tracking upload my camera video?</summary>
+            <p>No. MediaPipe Face Mesh runs directly on your device in real time. Only the final emotion sticker and optional note you choose to save are stored.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Who can see my daily mood logs?</summary>
+            <p>Only you and friends you explicitly accept. Supabase Row Level Security enforces <code>status = 'accepted'</code> at the database layer before returning any friend log.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does the 12:00 AM widget update work on Android?</summary>
+            <p>The native Capacitor <code>WidgetProvider</code> schedules an exact local midnight alarm and listens for date, time, timezone, and boot broadcasts so the 7-day strip always shifts to today automatically.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I receive my Custom Avatar Sticker Pack?</summary>
+            <p>Submit 1–5 selfies inside <strong>Stickers &rarr; Custom Request</strong> and track progress live from <em>Submitted</em> to <em>Delivered</em>. Once delivered, the pack appears automatically in your Sticker Packs settings.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Project Persona</strong>
+        <span>Minimalist biometric mood tracking &amp; digital self-expression.</span>
+      </div>
+      <div class="footer-links">
+        <a href="../persona-daily-web/index.html">Launch App</a>
+        <a href="../friendship-demo/index.html">Friendship Sandbox</a>
+        <a href="../docs/JOURNEY_MAP.md">Journey Map</a>
+        <a href="../supabase/README.md">Supabase Setup</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./main.js" type="module"></script>
+</body>
+</html>
