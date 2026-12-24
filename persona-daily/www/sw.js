@@ -1,4 +1,4 @@
-const CACHE_NAME = "persona-unified-v3";
+const CACHE_NAME = "persona-unified-v4";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

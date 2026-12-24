@@ -6,7 +6,7 @@
   <title>Persona — Unified Emotion Logger & AI Sticker Studio</title>
   <meta name="description" content="Unified biometric mood tracker, AI transparent sticker studio, social mood widgets, and custom avatar packs for Project Persona.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
 
   <!-- PWA Meta Tags & Manifest -->
   <link rel="manifest" href="./manifest.json">
@@ -629,7 +629,9 @@
           <h3>Log Today's Mood</h3>
           <p id="logger-date-label" class="modal-subtitle">Today</p>
         </div>
-        <button type="button" id="logger-close-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+        <button type="button" id="logger-close-btn" class="modal-close-btn" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
 
       <div class="modal-body scrollable">
@@ -670,7 +672,9 @@
           <h3>Daily Mood Summary</h3>
           <p id="details-date-label" class="modal-subtitle">Date</p>
         </div>
-        <button type="button" id="details-close-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+        <button type="button" id="details-close-btn" class="modal-close-btn" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
 
       <div class="modal-body centered-body">
@@ -698,7 +702,9 @@
           <h3 id="preview-sticker-name">Sticker</h3>
           <p id="preview-sticker-pack" class="modal-subtitle">Persona Classic</p>
         </div>
-        <button type="button" id="preview-close-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+        <button type="button" id="preview-close-btn" class="modal-close-btn" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
 
       <div class="modal-body centered-body">
@@ -721,7 +727,9 @@
           <h3>Persona Account</h3>
           <p class="modal-subtitle">Sync daily moods, sticker packs &amp; friends</p>
         </div>
-        <button type="button" id="auth-close-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+        <button type="button" id="auth-close-btn" class="modal-close-btn" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
 
       <div class="modal-body">
@@ -764,6 +772,6 @@
   <!-- Global Toast Stack -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script src="./main.js?v=3" type="module"></script>
+  <script src="./main.js?v=4" type="module"></script>
 </body>
 </html>
